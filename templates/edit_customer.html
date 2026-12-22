@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Update Customer | BankCore</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo small-logo">B</div>
+            <div>
+                <strong>BankCore</strong>
+                <span>Operations Portal</span>
+            </div>
+        </div>
+
+        <div class="nav-heading">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-item">
+                <span class="nav-icon">▦</span>
+                Overview
+            </a>
+
+            <a href="{{ url_for('customer.customer_list') }}"
+               class="nav-item active">
+                <span class="nav-icon">♙</span>
+                Customers
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-profile">
+                <div class="avatar">{{ username[0]|upper }}</div>
+
+                <div class="profile-text">
+                    <strong>{{ username }}</strong>
+                    <span>{{ role }}</span>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button class="logout-button" type="submit">
+                    ↪ Sign Out
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="topbar-label">BANKING OPERATIONS</span>
+                <p>Employee Workspace / Update Customer</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="avatar">{{ username[0]|upper }}</div>
+                <span>{{ username }}</span>
+            </div>
+        </header>
+
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">CUSTOMER OPERATIONS</span>
+                    <h1>Update Customer</h1>
+                    <p>Edit the selected customer's information.</p>
+                </div>
+            </div>
+
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+
+            <section class="data-panel edit-customer-panel">
+
+                <div class="data-panel-heading">
+                    <div>
+                        <h2>Customer Information</h2>
+                        <p>Customer ID: #{{ customer.customer_id }}</p>
+                    </div>
+
+                    <span class="record-count">EDIT RECORD</span>
+                </div>
+
+
+                <form method="POST"
+                      action="{{ url_for('customer.edit_customer', customer_id=customer.customer_id) }}"
+                      class="edit-customer-form">
+
+                    <div class="customer-form-field">
+                        <label for="customer_name">Customer Name</label>
+
+                        <input type="text"
+                               id="customer_name"
+                               name="customer_name"
+                               value="{{ customer.customer_name }}"
+                               required>
+                    </div>
+
+
+                    <div class="customer-form-field">
+                        <label for="email">Email Address</label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               value="{{ customer.email or '' }}"
+                               required>
+                    </div>
+
+
+                    <div class="customer-form-field">
+                        <label for="phone">Phone Number</label>
+
+                        <input type="text"
+                               id="phone"
+                               name="phone"
+                               value="{{ customer.phone or '' }}"
+                               required>
+                    </div>
+
+
+                    <div class="edit-form-actions">
+
+                        <button type="submit" class="customer-add-button">
+                            Save Changes
+                        </button>
+
+                        <a href="{{ url_for('customer.customer_list') }}"
+                           class="cancel-button">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

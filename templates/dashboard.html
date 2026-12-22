@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Banking Operations</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo small-logo">B</div>
+            <div>
+                <strong>BankCore</strong>
+                <span>Operations Portal</span>
+            </div>
+        </div>
+
+        <div class="nav-heading">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-item active">
+                <span class="nav-icon">▦</span>
+                Overview
+            </a>
+
+            <a href="{{ url_for('customer.customer_list') }}"
+               class="nav-item">
+                <span class="nav-icon">♙</span>
+                Customers
+            </a>
+
+            <a href="{{ url_for('transaction.transaction_list') }}"
+               class="nav-item">
+                <span class="nav-icon">⇄</span>
+                Transactions
+            </a>
+
+            <a href="{{ url_for('dispute.dispute_list') }}"
+               class="nav-item">
+                <span class="nav-icon">▤</span>
+                Disputes
+            </a>
+
+            <a href="{{ url_for('reports.report_dashboard') }}"
+               class="nav-item">
+                <span class="nav-icon">▥</span>
+                Reports
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-profile">
+                <div class="avatar">{{ username[0]|upper }}</div>
+
+                <div class="profile-text">
+                    <strong>{{ username }}</strong>
+                    <span>{{ role }}</span>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button class="logout-button" type="submit">
+                    ↪ Sign Out
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <span class="topbar-label">BANKING OPERATIONS</span>
+                <p>Employee Workspace / Overview</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="avatar">{{ username[0]|upper }}</div>
+                <span>{{ username }}</span>
+            </div>
+
+        </header>
+
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="eyebrow">OVERVIEW</span>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your banking operations workspace.</p>
+                </div>
+
+                <span class="account-status">
+                    <span class="status-dot"></span>
+                    Authenticated
+                </span>
+
+            </div>
+
+
+            <section class="welcome-card">
+
+                <div>
+                    <span class="welcome-label">EMPLOYEE WORKSPACE</span>
+                    <h2>Welcome back, {{ username }}!</h2>
+
+                    <p>
+                        Manage banking operations from one
+                        centralized application.
+                    </p>
+                </div>
+
+                <div class="employee-details">
+
+                    <div>
+                        <span>EMPLOYEE ID</span>
+                        <strong>{{ session.employee_id }}</strong>
+                    </div>
+
+                    <div>
+                        <span>ACCESS ROLE</span>
+                        <strong>{{ role }}</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>Operations Modules</h2>
+                    <p>Banking management features</p>
+                </div>
+            </div>
+
+
+            <section class="module-grid">
+
+                <a href="{{ url_for('customer.customer_list') }}"
+                   class="module-card module-card-link">
+
+                    <div class="module-icon customer-icon">♙</div>
+
+                    <span class="module-status active-module">
+                        AVAILABLE
+                    </span>
+
+                    <h3>Customer Management</h3>
+
+                    <p>
+                        Add, view, search, update and delete customer records.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('transaction.transaction_list') }}"
+                   class="module-card module-card-link">
+
+                    <div class="module-icon transaction-icon">⇄</div>
+
+                    <span class="module-status active-module">
+                        AVAILABLE
+                    </span>
+
+                    <h3>Transaction Monitoring</h3>
+
+                    <p>
+                        Create and monitor credit and debit transactions.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('dispute.dispute_list') }}"
+                   class="module-card module-card-link">
+
+                    <div class="module-icon dispute-icon">▤</div>
+
+                    <span class="module-status active-module">
+                        AVAILABLE
+                    </span>
+
+                    <h3>Dispute Management</h3>
+
+                    <p>
+                        Create, assign, track and resolve customer disputes.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('reports.report_dashboard') }}"
+                   class="module-card module-card-link">
+
+                    <div class="module-icon report-icon">▥</div>
+
+                    <span class="module-status active-module">
+                        AVAILABLE
+                    </span>
+
+                    <h3>Reports & Analytics</h3>
+
+                    <p>
+                        View banking summaries and download Excel
+                        and CSV reports.
+                    </p>
+
+                </a>
+
+            </section>
+
+
+            <section class="activity-panel">
+
+                <div class="activity-mark">✓</div>
+
+                <div>
+                    <h3>Login Successful</h3>
+
+                    <p>
+                        Your employee account was authenticated
+                        successfully. You can access the available
+                        banking operations.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                Banking Transaction &amp; Dispute Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

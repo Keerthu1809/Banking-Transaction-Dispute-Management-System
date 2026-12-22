@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Login | Banking Operations</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <main class="login-layout">
+
+        <section class="login-brand-panel">
+            <div class="brand-logo">B</div>
+            <p class="brand-label">BANKING OPERATIONS</p>
+
+            <h1>Banking Transaction &amp; Dispute Management</h1>
+
+            <p class="brand-description">
+                A centralized workspace for managing customers,
+                monitoring transactions and resolving disputes.
+            </p>
+
+            <div class="brand-footer">
+                Secure Employee Access
+            </div>
+        </section>
+
+        <section class="login-card">
+
+            <div class="login-card-heading">
+                <span class="eyebrow">WELCOME BACK</span>
+                <h2>Employee Login</h2>
+                <p>Enter your credentials to access your workspace.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('home') }}"
+                  class="login-form">
+
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Enter your username"
+                       autocomplete="username"
+                       required>
+
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit">Sign In</button>
+
+            </form>
+
+            <div class="login-security">
+                <span>●</span> Authorized employee access only
+            </div>
+
+            <p class="login-footer">
+                Banking Transaction &amp; Dispute Management System
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

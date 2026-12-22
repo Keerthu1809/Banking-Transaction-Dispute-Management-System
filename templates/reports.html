@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports & Analytics | BankCore</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo small-logo">B</div>
+            <div>
+                <strong>BankCore</strong>
+                <span>Operations Portal</span>
+            </div>
+        </div>
+
+        <div class="nav-heading">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-item">
+                <span class="nav-icon">▦</span>
+                Overview
+            </a>
+
+            <a href="{{ url_for('customer.customer_list') }}"
+               class="nav-item">
+                <span class="nav-icon">♙</span>
+                Customers
+            </a>
+
+            <a href="{{ url_for('transaction.transaction_list') }}"
+               class="nav-item">
+                <span class="nav-icon">⇄</span>
+                Transactions
+            </a>
+
+            <a href="{{ url_for('dispute.dispute_list') }}"
+               class="nav-item">
+                <span class="nav-icon">▤</span>
+                Disputes
+            </a>
+
+            <a href="{{ url_for('reports.report_dashboard') }}"
+               class="nav-item active">
+                <span class="nav-icon">▥</span>
+                Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-profile">
+                <div class="avatar">{{ username[0]|upper }}</div>
+
+                <div class="profile-text">
+                    <strong>{{ username }}</strong>
+                    <span>{{ role }}</span>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button class="logout-button" type="submit">
+                    ↪ Sign Out
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <span class="topbar-label">BANKING OPERATIONS</span>
+                <p>Employee Workspace / Reports & Analytics</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="avatar">{{ username[0]|upper }}</div>
+                <span>{{ username }}</span>
+            </div>
+
+        </header>
+
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">BUSINESS INTELLIGENCE</span>
+                    <h1>Reports & Analytics</h1>
+                    <p>View banking data summaries and export reports.</p>
+                </div>
+            </div>
+
+
+            <!-- CUSTOMER AND TRANSACTION SUMMARY -->
+            <div class="report-summary-grid">
+
+                <article class="report-card">
+                    <span>Total Customers</span>
+                    <h2>{{ summary.total_customers }}</h2>
+                    <p>Registered customers</p>
+                </article>
+
+                <article class="report-card">
+                    <span>Total Transactions</span>
+                    <h2>{{ summary.total_transactions }}</h2>
+                    <p>Recorded transactions</p>
+                </article>
+
+                <article class="report-card">
+                    <span>Total Disputes</span>
+                    <h2>{{ summary.total_disputes }}</h2>
+                    <p>Registered complaints</p>
+                </article>
+
+                <article class="report-card">
+                    <span>Successful Transactions</span>
+                    <h2>{{ summary.successful_transactions }}</h2>
+                    <p>Transactions marked Success</p>
+                </article>
+
+            </div>
+
+
+            <!-- DISPUTE SUMMARY -->
+            <section class="data-panel report-status-panel">
+
+                <div class="data-panel-heading">
+                    <div>
+                        <h2>Dispute Status Summary</h2>
+                        <p>Current dispute distribution.</p>
+                    </div>
+                </div>
+
+                <div class="report-status-grid">
+
+                    <div>
+                        <span>Open</span>
+                        <strong>{{ summary.open_disputes }}</strong>
+                    </div>
+
+                    <div>
+                        <span>In Progress</span>
+                        <strong>{{ summary.in_progress_disputes }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Resolved</span>
+                        <strong>{{ summary.resolved_disputes }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Failed Transactions</span>
+                        <strong>{{ summary.failed_transactions }}</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REPORT DOWNLOADS -->
+            <section class="data-panel report-download-panel">
+
+                <div class="data-panel-heading">
+                    <div>
+                        <h2>Download Reports</h2>
+                        <p>Export records directly from the BankingDB database.</p>
+                    </div>
+                </div>
+
+                <div class="report-download-content">
+
+                    <div class="report-download-item">
+
+                        <div>
+                            <h3>Complete Banking Report</h3>
+
+                            <p>
+                                Excel workbook containing Customers,
+                                Transactions and Disputes in separate sheets.
+                            </p>
+                        </div>
+
+                        <a href="{{ url_for('reports.export_excel') }}"
+                           class="report-download-button">
+                            Download Excel
+                        </a>
+
+                    </div>
+
+
+                    <div class="report-download-item">
+
+                        <div>
+                            <h3>Transaction Report</h3>
+
+                            <p>
+                                Download transaction information
+                                in CSV format.
+                            </p>
+                        </div>
+
+                        <a href="{{ url_for('reports.export_transactions_csv') }}"
+                           class="report-download-button secondary-report-button">
+                            Download CSV
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                Banking Transaction &amp; Dispute Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

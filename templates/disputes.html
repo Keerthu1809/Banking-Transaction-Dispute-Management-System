@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dispute Management | BankCore</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo small-logo">B</div>
+            <div>
+                <strong>BankCore</strong>
+                <span>Operations Portal</span>
+            </div>
+        </div>
+
+        <div class="nav-heading">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-item">
+                <span class="nav-icon">▦</span>
+                Overview
+            </a>
+
+            <a href="{{ url_for('customer.customer_list') }}"
+               class="nav-item">
+                <span class="nav-icon">♙</span>
+                Customers
+            </a>
+
+            <a href="{{ url_for('transaction.transaction_list') }}"
+               class="nav-item">
+                <span class="nav-icon">⇄</span>
+                Transactions
+            </a>
+
+            <a href="{{ url_for('dispute.dispute_list') }}"
+               class="nav-item active">
+                <span class="nav-icon">▤</span>
+                Disputes
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-profile">
+                <div class="avatar">{{ username[0]|upper }}</div>
+
+                <div class="profile-text">
+                    <strong>{{ username }}</strong>
+                    <span>{{ role }}</span>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button class="logout-button" type="submit">
+                    ↪ Sign Out
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <span class="topbar-label">BANKING OPERATIONS</span>
+                <p>Employee Workspace / Dispute Management</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="avatar">{{ username[0]|upper }}</div>
+                <span>{{ username }}</span>
+            </div>
+
+        </header>
+
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="eyebrow">DISPUTE OPERATIONS</span>
+                    <h1>Dispute Management</h1>
+                    <p>Register, assign and resolve customer transaction disputes.</p>
+                </div>
+
+            </div>
+
+
+            <!-- NOTIFICATION MESSAGES -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- DISPUTE SUMMARY -->
+            <section class="customer-summary">
+
+                <div>
+                    <span>Disputes Displayed</span>
+                    <h2>{{ disputes|length }}</h2>
+                    <p>Dispute records retrieved from BankingDB</p>
+                </div>
+
+                <div class="customer-summary-icon">▤</div>
+
+            </section>
+
+
+            <!-- CREATE DISPUTE -->
+            <section class="data-panel dispute-add-panel">
+
+                <div class="data-panel-heading">
+                    <div>
+                        <h2>Create New Dispute</h2>
+                        <p>Register a complaint against an existing transaction.</p>
+                    </div>
+                </div>
+
+
+                <form method="POST"
+                      action="{{ url_for('dispute.create_dispute') }}"
+                      class="dispute-add-form">
+
+
+                    <div class="dispute-form-field">
+
+                        <label for="transaction_id">
+                            Select Transaction
+                        </label>
+
+                        <select name="transaction_id"
+                                id="transaction_id"
+                                required>
+
+                            <option value="">
+                                Choose a transaction
+                            </option>
+
+                            {% for transaction in transactions %}
+
+                            <option value="{{ transaction.transaction_id }}">
+                                #{{ transaction.transaction_id }}
+                                - {{ transaction.reference_number }}
+                                - {{ transaction.customer_name }}
+                                - ₹{{ "%.2f"|format(transaction.amount) }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="dispute-form-field">
+
+                        <label for="employee_id">
+                            Assign Employee
+                        </label>
+
+                        <select name="employee_id"
+                                id="employee_id"
+                                required>
+
+                            <option value="">
+                                Select employee
+                            </option>
+
+                            {% for employee in employees %}
+
+                            <option value="{{ employee.employee_id }}"
+                                {% if employee.employee_id == session.employee_id %}selected{% endif %}>
+
+                                {{ employee.username }}
+                                ({{ employee.role }})
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="dispute-form-field dispute-reason-field">
+
+                        <label for="reason">
+                            Dispute Reason
+                        </label>
+
+                        <textarea name="reason"
+                                  id="reason"
+                                  rows="3"
+                                  maxlength="255"
+                                  placeholder="Explain the customer's complaint..."
+                                  required></textarea>
+
+                    </div>
+
+
+                    {% if transactions and employees %}
+
+                    <button type="submit" class="customer-add-button">
+                        + Create Dispute
+                    </button>
+
+                    {% else %}
+
+                    <p class="dispute-info">
+                        No eligible transactions or employees are available.
+                        Check whether transactions already have disputes and
+                        whether employees are registered.
+                    </p>
+
+                    {% endif %}
+
+                </form>
+
+            </section>
+
+
+            <!-- DISPUTE RECORDS -->
+            <section class="data-panel dispute-table-panel">
+
+                <div class="data-panel-heading">
+
+                    <div>
+                        <h2>Dispute Records</h2>
+                        <p>Track and manage customer complaints.</p>
+                    </div>
+
+                    <span class="record-count">
+                        {{ disputes|length }} Records
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH DISPUTES -->
+                <form method="GET"
+                      action="{{ url_for('dispute.dispute_list') }}"
+                      class="customer-search-form">
+
+                    <input type="text"
+                           name="q"
+                           value="{{ search_term }}"
+                           placeholder="Search dispute ID, transaction, customer, employee, reason or status...">
+
+                    <button type="submit">Search</button>
+
+                    <a href="{{ url_for('dispute.dispute_list') }}">
+                        Clear
+                    </a>
+
+                </form>
+
+
+                <!-- DISPUTE TABLE -->
+                <div class="table-responsive">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Dispute ID</th>
+                                <th>Transaction / Customer</th>
+                                <th>Amount</th>
+                                <th>Reason</th>
+                                <th>Assigned Employee</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                                <th>Update Dispute</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for dispute in disputes %}
+
+                            <tr>
+
+                                <td>
+                                    #{{ dispute.dispute_id }}
+                                </td>
+
+
+                                <td>
+                                    <strong>{{ dispute.reference_number }}</strong>
+                                    <br>
+                                    <small>{{ dispute.customer_name }}</small>
+                                </td>
+
+
+                                <td>
+                                    ₹{{ "%.2f"|format(dispute.amount) }}
+                                    <br>
+                                    <small>{{ dispute.transaction_type }}</small>
+                                </td>
+
+
+                                <td>
+                                    {{ dispute.reason }}
+                                </td>
+
+
+                                <td>
+                                    {{ dispute.employee_name or 'Unassigned' }}
+                                </td>
+
+
+                                <td>
+                                    <span class="dispute-status {{ dispute.status|lower|replace(' ', '-') }}">
+                                        {{ dispute.status }}
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    {{ dispute.created_at }}
+                                </td>
+
+
+                                <!-- UPDATE FORM -->
+                                <td>
+
+                                    <form method="POST"
+                                          action="{{ url_for('dispute.change_dispute', dispute_id=dispute.dispute_id) }}"
+                                          class="dispute-update-form">
+
+                                        <input type="text"
+                                               name="reason"
+                                               value="{{ dispute.reason }}"
+                                               maxlength="255"
+                                               required
+                                               aria-label="Dispute reason">
+
+                                        <select name="employee_id" required>
+
+                                            {% for employee in employees %}
+
+                                            <option value="{{ employee.employee_id }}"
+                                                {% if employee.employee_id == dispute.employee_id %}selected{% endif %}>
+
+                                                {{ employee.username }}
+
+                                            </option>
+
+                                            {% endfor %}
+
+                                        </select>
+
+
+                                        <select name="status" required>
+
+                                            <option value="Open"
+                                                {% if dispute.status == 'Open' %}selected{% endif %}>
+                                                Open
+                                            </option>
+
+                                            <option value="In Progress"
+                                                {% if dispute.status == 'In Progress' %}selected{% endif %}>
+                                                In Progress
+                                            </option>
+
+                                            <option value="Resolved"
+                                                {% if dispute.status == 'Resolved' %}selected{% endif %}>
+                                                Resolved
+                                            </option>
+
+                                        </select>
+
+
+                                        <button type="submit"
+                                                class="status-save-button">
+                                            Save
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+
+                                <!-- DELETE FORM -->
+                                <td>
+
+                                    <form method="POST"
+                                          action="{{ url_for('dispute.delete_dispute_record', dispute_id=dispute.dispute_id) }}"
+                                          onsubmit="return confirm('Are you sure you want to delete this dispute?');">
+
+                                        <button type="submit"
+                                                class="delete-button">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="9" class="empty-state">
+                                    No dispute records found.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                Banking Transaction &amp; Dispute Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+
